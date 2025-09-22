@@ -1,19 +1,7 @@
-# student-interview-minecraft-template-java
+# Example Submitted Implementation
 
-A template repository for all Student Interview 'Mini Projects' for Minecraft: Java Edition. This template is written in Java
+This is an example implementation of the task given in our 'interview process' document:
 
-# Prerequisites
-- Java 21
-- Docker Desktop
-- A Java-compatible IDE (We recommend IntelliJ IDEA)
+_Create a command which opens a Chest UI which contains 'daily rewards' - These rewards are claimable every 24h and should be permission based. The rewards should be configurable via a file and have a list of commands to give rewards._
 
-# Setup
-- Start the SQL Server (and any other external dependencies needed for the project) by running `docker compose up -d`
-- Build the project by running `./gradlew build` (or `gradlew.bat build`)
-- Start the Minecraft server by running `./gradlew runServer`
-
-You can then connect to the server by typing connecting to `localhost` on a Minecraft 1.21 Java Edition Client
-
-# Stuck? Don't have a Computer?
-Don't worry at all! Speak to the hiring manager for the role, and they will set you up with a timeslot to come and visit us in office
-to get support on this mini project. It's better to get help than to suffer alone.
+This implementation uses _some_ but not all of the additional scaffolding, but keeps the core scaffolding in place.

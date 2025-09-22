@@ -1,11 +1,16 @@
 package me.candidate.miniproject;
 
+import me.candidate.miniproject.command.RewardsCommand;
+import me.candidate.miniproject.config.RewardsConfig;
+import me.candidate.miniproject.event.subscribe.PlayerConnectionEvents;
 import me.candidate.miniproject.scaffold.command.CommandScaffold;
 import me.candidate.miniproject.scaffold.command.example.ExampleCommand;
 import me.candidate.miniproject.scaffold.config.ConfigScaffold;
 import me.candidate.miniproject.scaffold.config.example.ExampleConfig;
 import me.candidate.miniproject.scaffold.sql.SqlScaffold;
 import me.candidate.miniproject.scaffold.sql.example.ExampleSql;
+import me.candidate.miniproject.storage.RewardsStorageHandler;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MiniProjectPlugin extends JavaPlugin {
@@ -13,6 +18,8 @@ public final class MiniProjectPlugin extends JavaPlugin {
     private CommandScaffold commandScaffold;
     private ConfigScaffold configScaffold;
     private SqlScaffold sqlScaffold;
+
+    private RewardsStorageHandler storageHandler;
 
     /**
      * This is the entrypoint to the project. Your code definitions should go in here, below the scaffolding!
@@ -38,6 +45,12 @@ public final class MiniProjectPlugin extends JavaPlugin {
 
         // INSERT YOUR CODE HERE
 
+        this.storageHandler = new RewardsStorageHandler(this);
+        this.configScaffold.initConfigs(RewardsConfig.class);
+        this.commandScaffold.registerAnnotatedCommand(new RewardsCommand(this));
+        // Register some events to listen to the player connecting so that we can download their data ahead of time
+        Bukkit.getPluginManager().registerEvents(new PlayerConnectionEvents(this), this);
+
     }
 
     @Override
@@ -56,5 +69,9 @@ public final class MiniProjectPlugin extends JavaPlugin {
 
     public SqlScaffold sqlScaffold() {
         return this.sqlScaffold;
+    }
+
+    public RewardsStorageHandler storageHandler() {
+        return this.storageHandler;
     }
 }
